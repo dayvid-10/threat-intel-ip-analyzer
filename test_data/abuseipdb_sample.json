@@ -1,0 +1,20 @@
+{
+    "data": {
+        "ipAddress": "185.220.101.45",
+        "isPublic": true,
+        "ipVersion": 4,
+        "isWhitelisted": false,
+        "abuseConfidenceScore": 100,
+        "countryCode": "DE",
+        "usageType": "Fixed Line ISP",
+        "isp": "Network for Tor-Exit traffic.",
+        "domain": "for-privacy.net",
+        "hostnames": [
+            "tor-exit-45.for-privacy.net"
+        ],
+        "isTor": true,
+        "totalReports": 98,
+        "numDistinctUsers": 48,
+        "lastReportedAt": "2026-03-16T11:45:17+00:00"
+    }
+}
