@@ -1,5 +1,6 @@
 import sys
 import ipaddress
+from api_clients import query_abuseipdb, query_virustotal
 
 
 def validate_ip(ip_string):
@@ -27,8 +28,11 @@ def main():
 
     validate_ip(ip_address)
 
-    print(f"IP: {ip_address}")
-    print(f"Test mode: {test_mode}")
+    abuseipdb_result = query_abuseipdb(ip_address, test_mode)
+    virustotal_result = query_virustotal(ip_address, test_mode)
+
+    print("AbuseIPDB:", abuseipdb_result)
+    print("VirusTotal:", virustotal_result)
 
 
 if __name__ == "__main__":
