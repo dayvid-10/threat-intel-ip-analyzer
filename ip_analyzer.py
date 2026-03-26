@@ -32,8 +32,14 @@ def main():
     abuseipdb_result = query_abuseipdb(ip_address, test_mode)
     virustotal_result = query_virustotal(ip_address, test_mode)
 
-    abuse_rating = abuseipdb_score(abuseipdb_result)
-    vt_rating = virustotal_score(virustotal_result)
+    if abuseipdb_result is None and virustotal_result is None:
+        print("Error: Both API queries failed. Cannot produce a report.")
+        sys.exit(1)
+
+    abuse_rating = abuseipdb_score(
+        abuseipdb_result) if abuseipdb_result else "UNAVAILABLE"
+    vt_rating = virustotal_score(
+        virustotal_result) if virustotal_result else "UNAVAILABLE"
     level, recommendation = overall_threat_level(abuse_rating, vt_rating)
 
     print(f"AbuseIPDB Rating: {abuse_rating}")

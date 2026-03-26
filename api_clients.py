@@ -13,6 +13,10 @@ def query_abuseipdb(ip_address, test_mode):
     else:
         api_key = os.getenv("ABUSEIPDB_API_KEY")
 
+        if not api_key:
+            print("Error: ABUSEIPDB_API_KEY not found in .env file.")
+            return None
+
         headers = {
             "Key": api_key,
             "Accept": "application/json"
@@ -23,8 +27,21 @@ def query_abuseipdb(ip_address, test_mode):
             "maxAgeInDays": 90
         }
 
-        response = requests.get(
-            "https://api.abuseipdb.com/api/v2/check", headers=headers, params=params)
+        try:
+            response = requests.get(
+                "https://api.abuseipdb.com/api/v2/check", headers=headers, params=params, timeout=10)
+            response.raise_for_status()
+            raw_response = response.json()
+        except requests.exceptions.Timeout:
+            print("Error: AbuseIPDB request timed out.")
+            return None
+        except requests.exceptions.HTTPError:
+            print(
+                f"Error: AbuseIPDB returned status code {response.status_code}.")
+            return None
+        except requests.exceptions.RequestException as e:
+            print(f"Error: AbuseIPDB request failed - {e}")
+            return None
 
         raw_response = response.json()
 
@@ -45,18 +62,32 @@ def query_virustotal(ip_address, test_mode):
     if test_mode:
         with open("test_data/virustotal_sample.json", "r") as f:
             raw_response = json.load(f)
-
     else:
         api_key = os.getenv("VIRUSTOTAL_API_KEY")
+
+        if not api_key:
+            print("Error: VIRUSTOTAL_API_KEY not found in .env file.")
+            return None
 
         headers = {
             "x-apikey": api_key
         }
 
-        response = requests.get(
-            f"https://www.virustotal.com/api/v3/ip_addresses/{ip_address}", headers=headers
-        )
-        raw_response = response.json()
+        try:
+            response = requests.get(
+                f"https://www.virustotal.com/api/v3/ip_addresses/{ip_address}", headers=headers, timeout=10)
+            response.raise_for_status()
+            raw_response = response.json()
+        except requests.exceptions.Timeout:
+            print("Error: VirusTotal request timed out.")
+            return None
+        except requests.exceptions.HTTPError:
+            print(
+                f"Error: VirusTotal returned status code {response.status_code}.")
+            return None
+        except requests.exceptions.RequestException as e:
+            print(f"Error: VirusTotal request failed - {e}")
+            return None
 
     attributes = raw_response["data"]["attributes"]
     stats = attributes["last_analysis_stats"]
