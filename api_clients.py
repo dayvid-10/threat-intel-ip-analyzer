@@ -43,8 +43,6 @@ def query_abuseipdb(ip_address, test_mode):
             print(f"Error: AbuseIPDB request failed - {e}")
             return None
 
-        raw_response = response.json()
-
     data = raw_response["data"]
 
     result = {
