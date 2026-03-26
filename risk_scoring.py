@@ -33,3 +33,17 @@ def virustotal_score(virustotal_result):
         rating = "LOW"
 
     return rating
+
+
+def overall_threat_level(abuseipdb_rating, virustotal_rating):
+    if abuseipdb_rating == "HIGH" or virustotal_rating == "HIGH":
+        level = "HIGH"
+        recommendation = "Block IP and investigate related activity immediately."
+    elif abuseipdb_rating == "MEDIUM" or virustotal_rating == "MEDIUM":
+        level = "MEDIUM"
+        recommendation = "Flag for review and monitor for further activity."
+    else:
+        level = "LOW"
+        recommendation = "No immediate action required."
+
+    return level, recommendation

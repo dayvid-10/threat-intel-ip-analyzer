@@ -1,6 +1,7 @@
 import sys
 import ipaddress
 from api_clients import query_abuseipdb, query_virustotal
+from risk_scoring import abuseipdb_score, virustotal_score, overall_threat_level
 
 
 def validate_ip(ip_string):
@@ -31,8 +32,14 @@ def main():
     abuseipdb_result = query_abuseipdb(ip_address, test_mode)
     virustotal_result = query_virustotal(ip_address, test_mode)
 
-    print("AbuseIPDB:", abuseipdb_result)
-    print("VirusTotal:", virustotal_result)
+    abuse_rating = abuseipdb_score(abuseipdb_result)
+    vt_rating = virustotal_score(virustotal_result)
+    level, recommendation = overall_threat_level(abuse_rating, vt_rating)
+
+    print(f"AbuseIPDB Rating: {abuse_rating}")
+    print(f"VirusTotal Rating: {vt_rating}")
+    print(f"Overall Threat Level: {level}")
+    print(f"Recommendation: {recommendation}")
 
 
 if __name__ == "__main__":
